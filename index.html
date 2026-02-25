@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✈️ 비행기 슈팅 게임</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 시작 화면 -->
+  <div id="startScreen" class="screen">
+    <div class="title-container">
+      <div class="plane-icon">✈️</div>
+      <h1>하늘의 전사</h1>
+      <p class="subtitle">Sky Shooter</p>
+    </div>
+    <div class="menu">
+      <button id="startBtn" class="btn btn-primary">게임 시작</button>
+      <button id="helpBtn" class="btn btn-secondary">조작법</button>
+    </div>
+    <div id="helpBox" class="help-box hidden">
+      <h3>조작법</h3>
+      <ul>
+        <li>⬅️➡️⬆️⬇️ 방향키 또는 WASD : 이동</li>
+        <li>스페이스바 : 총알 발사</li>
+        <li>P 키 : 일시정지</li>
+        <li>적 비행기를 격추하고 살아남으세요!</li>
+      </ul>
+    </div>
+    <div class="high-score-display">
+      최고 점수: <span id="highScoreDisplay">0</span>
+    </div>
+  </div>
+
+  <!-- 게임 화면 -->
+  <div id="gameScreen" class="screen hidden">
+    <div id="hud">
+      <div class="hud-item">❤️ <span id="livesDisplay">3</span></div>
+      <div class="hud-item">⭐ <span id="scoreDisplay">0</span></div>
+      <div class="hud-item">🎯 <span id="levelDisplay">1</span> 레벨</div>
+      <div class="hud-item">💣 <span id="bombDisplay">3</span></div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="overlay-box">
+        <h2>⏸ 일시정지</h2>
+        <button id="resumeBtn" class="btn btn-primary">계속하기</button>
+        <button id="quitBtn" class="btn btn-secondary">메인메뉴</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게임 오버 화면 -->
+  <div id="gameOverScreen" class="screen hidden">
+    <div class="gameover-container">
+      <h1 class="gameover-title">💥 GAME OVER</h1>
+      <div class="score-summary">
+        <div class="score-item">
+          <span class="score-label">점수</span>
+          <span class="score-value" id="finalScore">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">최고 점수</span>
+          <span class="score-value" id="finalHighScore">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">도달 레벨</span>
+          <span class="score-value" id="finalLevel">1</span>
+        </div>
+      </div>
+      <div class="menu">
+        <button id="retryBtn" class="btn btn-primary">다시 시작</button>
+        <button id="menuBtn" class="btn btn-secondary">메인메뉴</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
